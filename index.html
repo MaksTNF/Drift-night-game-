@@ -1,16 +1,17 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8">
-<script src="https://telegram.org/js/telegram-web-app.js" async onload="const w=window.Telegram&&Telegram.WebApp;if(w){w.ready();w.expand();if(w.disableVerticalSwipes)w.disableVerticalSwipes()}"></script>
+<script src="https://telegram.org/js/telegram-web-app.js" async onload="const w=window.Telegram&&Telegram.WebApp;if(w){w.ready();w.expand();if(w.disableVerticalSwipes)w.disableVerticalSwipes();if((w.platform==='ios'||w.platform==='android')&&w.isVersionAtLeast('8.0'))w.requestFullscreen()}"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Дрифт: съёмка с дрона</title>
 <meta name="claude:search" content="Игра про дрифт на зимней ночной парковке в 3D, как съёмка с квадрокоптера. Нажатия слева и справа поворачивают машину, удар по припаркованной машине включает сигнализацию.">
 <style>
+:root{--sat:calc(var(--tg-safe-area-inset-top,env(safe-area-inset-top,0px)) + var(--tg-content-safe-area-inset-top,0px))}
 :root{color-scheme:dark;--bg:#05070c;--ink:#e8eef5;--rec:#ff3b30}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:13px ui-monospace,Menlo,Consolas,monospace;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 canvas{position:fixed;inset:0;width:100%;height:100%}
 .o{position:fixed;pointer-events:none;text-shadow:0 0 3px #000,1px 0 rgba(255,0,60,.5),-1px 0 rgba(0,200,255,.5);white-space:pre;line-height:1.6}
-#tl{left:14px;top:calc(env(safe-area-inset-top,0px) + 12px)}
-#tr{right:14px;top:calc(env(safe-area-inset-top,0px) + 12px);text-align:right}
+#tl{left:14px;top:calc(var(--sat) + 12px)}
+#tr{right:14px;top:calc(var(--sat) + 12px);text-align:right}
 #bl{left:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px)}
 #br{right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);text-align:right;font-size:18px}
 #dot{color:var(--rec)}
@@ -22,11 +23,11 @@ button{font:inherit;font-size:15px;padding:13px 24px;background:var(--ink);color
 #over{position:fixed;inset:0;z-index:5;display:none;flex-direction:column;justify-content:center;align-items:center;gap:18px;background:rgba(3,5,10,.7);text-align:center;padding:24px}
 #hp{position:fixed;left:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);display:flex;flex-direction:column;align-items:flex-start;gap:4px;pointer-events:none;font-size:11px;opacity:.48;text-shadow:0 0 3px #000}
 body:has(#start) .o,body:has(#start) #hp{visibility:hidden}
-#cop{right:14px;top:calc(env(safe-area-inset-top,0px) + 12px);text-align:right;font-size:12px}
+#cop{right:14px;top:calc(var(--sat) + 12px);text-align:right;font-size:12px}
 body:has(#start) #cop{visibility:hidden}
 *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
-#gear{position:fixed;z-index:11;right:14px;top:calc(env(safe-area-inset-top,0px) + 12px);width:40px;height:40px;padding:0;display:flex;align-items:center;justify-content:center;background:none;color:var(--ink);border:0;opacity:.6}
-#set{position:fixed;z-index:11;right:14px;top:calc(env(safe-area-inset-top,0px) + 60px);width:min(230px,70vw);padding:14px;background:rgba(3,5,10,.92);border:1px solid rgba(232,238,245,.35);border-radius:3px;font-size:11px;letter-spacing:1px}
+#gear{position:fixed;z-index:11;right:14px;top:calc(var(--sat) + 12px);width:40px;height:40px;padding:0;display:flex;align-items:center;justify-content:center;background:none;color:var(--ink);border:0;opacity:.6}
+#set{position:fixed;z-index:11;right:14px;top:calc(var(--sat) + 60px);width:min(230px,70vw);padding:14px;background:rgba(3,5,10,.92);border:1px solid rgba(232,238,245,.35);border-radius:3px;font-size:11px;letter-spacing:1px}
 #set[hidden]{display:none}#set label{display:block;margin:4px 0 10px}#set output{float:right;opacity:.6}#set input{width:100%;margin:8px 0 0;accent-color:var(--ink);touch-action:none}
 #home{background:none;color:var(--ink);border:1px solid rgba(232,238,245,.45);margin-top:-6px}
 </style></head><body>
