@@ -35,6 +35,11 @@ body:has(#start) #cop{visibility:hidden}
 <script>
 // «соединение с дроном»: сначала рисуем ползунок, потом загружаем тяжёлые части
 (()=>{const $=id=>document.getElementById(id),bar=document.querySelector('#bar i');
+// ошибки показываем прямо на экране, чтобы их можно было прислать скриншотом
+let err='';addEventListener('error',e=>{if(err||!e.message)return;err=e.message+' · строка '+e.lineno;
+ const d=document.createElement('div');d.textContent='ОШИБКА: '+err;d.style.cssText='position:fixed;left:8px;right:8px;top:80px;z-index:20;background:#300;color:#fff;padding:10px;font:12px monospace';document.body.appendChild(d)});
+// запуск по касанию напрямую: некоторые встроенные браузеры не присылают click
+$('go').addEventListener('touchend',e=>{e.preventDefault();if($('start')&&$('go').onclick)$('go').onclick()});
 const stage=(v,text,sec,sub)=>{bar.style.transition='transform '+sec+'s cubic-bezier(.2,.6,.4,1)';bar.style.transform='scaleX('+v+')';$('st').textContent=text;if(sub)$('sub').textContent=sub};
 const paint=()=>new Promise(r=>requestAnimationFrame(()=>setTimeout(r,60)));
 const boot=async()=>{try{
@@ -45,6 +50,7 @@ const boot=async()=>{try{
  stage(.5,'СОПРЯЖЕНИЕ С ПУЛЬТОМ…',.6,'КАНАЛ 04 · СИГНАЛ ▂▄');await paint();run(code[0]);
  stage(.93,'ПОЛУЧЕНИЕ ВИДЕОПОТОКА…',6,'КАЛИБРОВКА КАМЕРЫ · СИГНАЛ ▂▄▆');await paint();await paint();run(code[1]);
  await paint();await paint();
+ if(!$('go').onclick){stage(.6,'СБОЙ ЗАПУСКА',.2,'код игры не запустился');return}
  stage(1,'ДРОН ПОДКЛЮЧЁН',.4,'СИГНАЛ ▂▄▆█ · БАТ 87%');
  setTimeout(()=>{$('load').style.display='none';$('go').style.display=''},700);
 }catch(e){stage(.3,'НЕТ СВЯЗИ',.2,'Проверьте интернет и откройте игру заново')}};
